@@ -42,7 +42,7 @@ Participants are told the study is about **"how people make decisions when shopp
 
 ## 5. Materials
 
-- One laptop, Chrome, a fresh tab per session, the shop running locally (`python3 -m http.server 8011 --bind 127.0.0.1` in `dark-pattern-detector/`), and the extension installed.
+- One laptop, Chrome, a fresh tab per session, the shop running locally (`python3 -m http.server 8011 --bind 127.0.0.1` in `dark-pattern-detector/`), and the extension installed. Don't use the "Check this page with Jev" button in sessions: it sends page text to an outside service, and participants haven't agreed to that.
 - Use **127.0.0.1**, never `localhost`: the browser keeps their settings and event logs apart.
 - Printed consent forms ([CONSENT.md](CONSENT.md)), questionnaire (appendix A), debrief sheet.
 - A participant list on paper (session id → condition only, no names).
