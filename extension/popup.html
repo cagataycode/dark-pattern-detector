@@ -13,6 +13,11 @@
     .muted { color: #868e96; font-size: 12px; }
     .high { color: #e8590c; }
     .medium { color: #f08c00; }
+    details { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f3f5; }
+    summary { cursor: pointer; font-weight: 600; }
+    input[type="password"] { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 6px 8px; font: inherit; border: 1px solid #ced4da; border-radius: 6px; }
+    button { font: 600 13px/1 inherit; font-family: inherit; padding: 8px 12px; border: 0; border-radius: 6px; background: #1d1d1f; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
   </style>
 </head>
 <body>
@@ -20,8 +25,16 @@
   <label class="toggle">Show warnings on pages <input type="checkbox" id="enabled"></label>
   <div id="status" class="muted" style="margin-top:8px"></div>
   <ul id="list"></ul>
+  <details id="jev">
+    <summary>Second check with Jev (AI)</summary>
+    <p class="muted">Off unless you click. It sends short texts from this page that the rules are unsure about to TypeSafe, with your own API key. Don't use it on private pages such as your mail.</p>
+    <input type="password" id="key" placeholder="TypeSafe API key" aria-label="TypeSafe API key" autocomplete="off">
+    <button id="check">Check this page with Jev</button>
+    <div id="jevstatus" class="muted" role="status" style="margin-top:8px"></div>
+  </details>
   <div id="diag" class="muted" style="margin-top:8px;font-size:11px"></div>
   <script src="patterns.js"></script>
+  <script src="jev.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

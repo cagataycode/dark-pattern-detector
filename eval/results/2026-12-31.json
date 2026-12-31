@@ -9,10 +9,10 @@
         "high": 10
       },
       "scarcity": {
-        "tp": 15,
+        "tp": 21,
         "fp": 0,
         "fn": 0,
-        "high": 2
+        "high": 3
       },
       "preticked": {
         "tp": 4,
@@ -47,7 +47,7 @@
         "high": 10
       },
       "scarcity": {
-        "tp": 16,
+        "tp": 14,
         "fp": 0,
         "fn": 0,
         "high": 2
@@ -147,6 +147,10 @@
               "confidence": "medium"
             },
             {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
               "pattern": "confirmshaming",
               "confidence": "medium"
             },
@@ -184,6 +188,18 @@
             {
               "pattern": "urgency",
               "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
             },
             {
               "pattern": "scarcity",
@@ -227,6 +243,10 @@
             {
               "pattern": "urgency",
               "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
             },
             {
               "pattern": "scarcity",
@@ -413,7 +433,11 @@
             },
             {
               "pattern": "scarcity",
-              "confidence": "high"
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
             }
           ],
           "fp": [],
@@ -773,14 +797,6 @@
               "confidence": "medium"
             },
             {
-              "pattern": "scarcity",
-              "confidence": "medium"
-            },
-            {
-              "pattern": "scarcity",
-              "confidence": "medium"
-            },
-            {
               "pattern": "confirmshaming",
               "confidence": "medium"
             },
@@ -821,7 +837,7 @@
             },
             {
               "pattern": "scarcity",
-              "confidence": "high"
+              "confidence": "medium"
             },
             {
               "pattern": "scarcity",
@@ -830,6 +846,10 @@
             {
               "pattern": "scarcity",
               "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
             },
             {
               "pattern": "fakeref",
@@ -1033,6 +1053,10 @@
             {
               "pattern": "scarcity",
               "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
             }
           ],
           "fp": [],
@@ -1047,11 +1071,7 @@
             },
             {
               "pattern": "scarcity",
-              "confidence": "medium"
-            },
-            {
-              "pattern": "scarcity",
-              "confidence": "medium"
+              "confidence": "high"
             }
           ],
           "fp": [],
@@ -1060,10 +1080,6 @@
         {
           "step": "product",
           "tp": [
-            {
-              "pattern": "scarcity",
-              "confidence": "medium"
-            },
             {
               "pattern": "scarcity",
               "confidence": "medium"

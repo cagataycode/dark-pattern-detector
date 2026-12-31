@@ -6,7 +6,7 @@ A browser extension that flags manipulative design while you shop and names the 
 
 Load it in Chrome: open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose the `extension/` folder. The toolbar popup turns warnings on and off and lists what was found on the current page.
 
-All detection runs locally with rules. Nothing leaves the browser. A few facts are kept in the page's `sessionStorage` under `dpd:` keys, so the extension can check whether something changed between page loads (a countdown's value, a stock number, the fee lines of the last step, and whether an add-on box was ticked when first seen). They are gone once the tab closes.
+Detection runs locally with rules, and nothing leaves the browser unless you ask for the second check below. A few facts are kept in the page's `sessionStorage` under `dpd:` keys, so the extension can check whether something changed between page loads (a countdown's value, a stock number, the fee lines of the last step, and whether an add-on box was ticked when first seen). They are gone once the tab closes.
 
 | Pattern | How it's detected | Confirmed when |
 |---|---|---|
@@ -18,6 +18,10 @@ All detection runs locally with rules. Nothing leaves the browser. A few facts a
 | Unverified "was" price | A struck-through amount next to a lower one; "statt", "UVP" comparisons | Three or more struck-through prices share the same discount (±1 point), and the page doesn't announce that percentage as a sale ("20% off everything") |
 
 Each flag is drawn as a dashed outline with a tag. Click the tag for the bias it exploits and the evidence. The page also gets a `dpd-root` element whose `data-findings` attribute holds the findings as JSON, so automated tests can read them.
+
+### Second check with Jev (optional)
+
+The popup has a **Check this page with Jev** button. When you click it, short texts on that page that the rules didn't flag but that contain a hint ("left", "today", "bought", …) go to TypeSafe's Jev model, at most 150 per click. Nothing is sent without a click, and text fields are never read. It needs your own TypeSafe API key, which is kept unencrypted in the extension's storage on your computer. Chrome asks for permission to contact `api.typesafe.ai` the first time. Don't use it on private pages such as your mail: the texts are sent as they appear.
 
 For development without installing it, serve this whole folder (`python3 -m http.server 8011 --directory .`) and inject `extension/patterns.js`, `detect.js`, `ui.js` and `content.js` into a page in that order. Without the `chrome` API, the content script simply runs.
 
@@ -78,7 +82,7 @@ The test shop only has wording its author thought of. `eval/text/` runs the exte
 | Set | What it is |
 |---|---|
 | **Shop texts** | 720 different dark pattern texts from the crawl of about 11,000 shopping sites by Mathur et al. (2019), counted for the types the rules claim to catch from text, plus 1,156 ordinary shop texts from Yada et al. (2022). Split in half by wording; rules were tuned on one half only and the table shows the other. [SAN45/dark_patterns.csv](https://huggingface.co/datasets/SAN45/dark_patterns.csv), [RachitD15673/dark_patterns](https://huggingface.co/datasets/RachitD15673/dark_patterns) |
-| **Whole pages** | 1,161 web pages with every element labelled by hand (Nayak et al., CCS 2025). Not used for tuning. [WIPI/deceptive_patterns_manual_annotations](https://huggingface.co/datasets/WIPI/deceptive_patterns_manual_annotations) |
+| **Whole pages** | 1,161 web pages with every element labelled by hand (Nayak et al., CCS 2025). Not used for tuning the rules. [WIPI/deceptive_patterns_manual_annotations](https://huggingface.co/datasets/WIPI/deceptive_patterns_manual_annotations) |
 
 | | Old rules | New rules |
 |---|---|---|
@@ -105,7 +109,22 @@ node eval/text/run.mjs mathur:test        # or mathur:dev, wipi; --misses lists 
 TYPESAFE_API_KEY=… node eval/text/run.mjs mathur:test --jev
 ```
 
-`--jev` also asks [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/), TypeSafe's decision model, about every text and scores it alone and combined with the rules. **It has not been run yet.** It is only part of the evaluation: the extension itself still sends nothing anywhere.
+### With Jev as a second check
+
+`--jev` also asks [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/), TypeSafe's decision model, using the same question and filter as the extension (`extension/jev.js`). Version jev-1.14.0, 31 Dec 2026:
+
+| | Rules | Rules + Jev |
+|---|---|---|
+| Shop texts: dark patterns found (recall) | 84.3% | **94.5%** |
+| Shop texts: flags that were right (precision) | 99.7% | **99.4%** |
+| Pages with urgency or scarcity that got such a flag | 62.9% | **82.9%** |
+| Pages flagged for it that are labelled so | 85.7% | **71.3%** |
+
+- **It finds more and is wrong more often.** That's why its flags are always "Likely" and say that they come from an AI model.
+- **Asking about everything doesn't work.** With the first question and no filter, Jev found 99% on the shop texts, but only 33% of the pages it flagged were labelled so: it took follower counts, votes and "3m ago" for popularity claims. The fix was a stricter question, a minimum certainty of 70%, and a filter that only asks about text with a hint in it (about 11% of the page texts). These were chosen on the practice half of the shop texts and the first 374 pages; the page rows above are the other 787 pages.
+- **Those 787 pages aren't fully blind.** Jev's totals on all pages, and some of its misses, were seen before the fix.
+- **Jev may have seen these public datasets in training.** That can't be checked, and would flatter its numbers.
+- **Speed and cost:** about 0.15 s per text, eight at a time. The 1,483 texts sent from the 787 pages used 0.93 million tokens, roughly 4 US cents at the listed price.
 
 ## Field check
 

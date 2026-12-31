@@ -1,0 +1,898 @@
+{
+ "mathur:test": {
+  "set": "mathur:test",
+  "date": "2026-12-31",
+  "items": 1023,
+  "rules": {
+   "any": {
+    "pattern": "any",
+    "tp": 306,
+    "fp": 1,
+    "fn": 57,
+    "precision": "99.7%",
+    "recall": "84.3%",
+    "f1": "91.3%",
+    "accuracy": "94.0%",
+    "falseAlarms": "0.2%"
+   },
+   "rightType": "99.0%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 111,
+     "recall": "77.6%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 40,
+     "recall": "93.0%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 41,
+     "recall": "77.4%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 6,
+     "recall": "85.7%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 35,
+     "recall": "87.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 73,
+     "recall": "94.8%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 2,
+     "recall": "7.1%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 0,
+     "recall": "0.0%"
+    }
+   }
+  },
+  "jevModel": {
+   "model": "jev-1.14.0",
+   "asked": 426,
+   "of": 1023,
+   "medianMs": 145,
+   "tokens": 263632
+  },
+  "jev": {
+   "any": {
+    "pattern": "any",
+    "tp": 326,
+    "fp": 2,
+    "fn": 37,
+    "precision": "99.4%",
+    "recall": "89.8%",
+    "f1": "94.4%",
+    "accuracy": "96.0%",
+    "falseAlarms": "0.3%"
+   },
+   "rightType": "99.4%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 125,
+     "recall": "87.4%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 41,
+     "recall": "95.3%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 43,
+     "recall": "81.1%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 5,
+     "recall": "71.4%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 39,
+     "recall": "97.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 73,
+     "recall": "94.8%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 2,
+     "recall": "7.1%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 1,
+     "recall": "20.0%"
+    }
+   }
+  },
+  "rulesOrJev": {
+   "any": {
+    "pattern": "any",
+    "tp": 343,
+    "fp": 2,
+    "fn": 20,
+    "precision": "99.4%",
+    "recall": "94.5%",
+    "f1": "96.9%",
+    "accuracy": "97.7%",
+    "falseAlarms": "0.3%"
+   },
+   "rightType": "99.7%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 130,
+     "recall": "90.9%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 43,
+     "recall": "100.0%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 48,
+     "recall": "90.6%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 6,
+     "recall": "85.7%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 39,
+     "recall": "97.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 77,
+     "recall": "100.0%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 2,
+     "recall": "7.1%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 1,
+     "recall": "20.0%"
+    }
+   }
+  }
+ },
+ "wipi:test": {
+  "set": "wipi:test",
+  "date": "2026-12-31",
+  "items": 17011,
+  "rules": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 84,
+     "fp": 14,
+     "fn": 90,
+     "precision": "85.7%",
+     "recall": "48.3%",
+     "f1": "61.8%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 66,
+     "fp": 11,
+     "fn": 39,
+     "precision": "85.7%",
+     "recall": "62.9%",
+     "f1": "72.5%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 11,
+     "fp": 1,
+     "fn": 23,
+     "precision": "91.7%",
+     "recall": "32.4%",
+     "f1": "47.8%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 11,
+     "fp": 1,
+     "fn": 14,
+     "precision": "91.7%",
+     "recall": "44.0%",
+     "f1": "59.5%"
+    }
+   }
+  },
+  "jevModel": {
+   "model": "jev-1.14.0",
+   "asked": 1483,
+   "of": 13181,
+   "medianMs": 148,
+   "tokens": 929330
+  },
+  "jev": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 103,
+     "fp": 41,
+     "fn": 71,
+     "precision": "71.5%",
+     "recall": "59.2%",
+     "f1": "64.8%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 82,
+     "fp": 33,
+     "fn": 23,
+     "precision": "71.3%",
+     "recall": "78.1%",
+     "f1": "74.5%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 9,
+     "fp": 0,
+     "fn": 25,
+     "precision": "100.0%",
+     "recall": "26.5%",
+     "f1": "41.9%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 9,
+     "fp": 0,
+     "fn": 16,
+     "precision": "100.0%",
+     "recall": "36.0%",
+     "f1": "52.9%"
+    }
+   }
+  },
+  "rulesOrJev": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 117,
+     "fp": 45,
+     "fn": 57,
+     "precision": "72.2%",
+     "recall": "67.2%",
+     "f1": "69.6%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 87,
+     "fp": 35,
+     "fn": 18,
+     "precision": "71.3%",
+     "recall": "82.9%",
+     "f1": "76.7%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 11,
+     "fp": 1,
+     "fn": 23,
+     "precision": "91.7%",
+     "recall": "32.4%",
+     "f1": "47.8%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 11,
+     "fp": 1,
+     "fn": 14,
+     "precision": "91.7%",
+     "recall": "44.0%",
+     "f1": "59.5%"
+    }
+   }
+  }
+ },
+ "first question, wipi (all pages, everything asked)": {
+  "set": "wipi",
+  "date": "2026-12-31",
+  "items": 24396,
+  "rules": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 101,
+     "fp": 16,
+     "fn": 110,
+     "precision": "86.3%",
+     "recall": "47.9%",
+     "f1": "61.6%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 81,
+     "fp": 12,
+     "fn": 43,
+     "precision": "87.1%",
+     "recall": "65.3%",
+     "f1": "74.7%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 13,
+     "fp": 1,
+     "fn": 29,
+     "precision": "92.9%",
+     "recall": "31.0%",
+     "f1": "46.4%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 13,
+     "fp": 1,
+     "fn": 18,
+     "precision": "92.9%",
+     "recall": "41.9%",
+     "f1": "57.8%"
+    }
+   }
+  },
+  "jevModel": {
+   "model": "jev-1.14.0",
+   "medianMs": 148,
+   "tokens": 10096921
+  },
+  "jev": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 173,
+     "fp": 445,
+     "fn": 38,
+     "precision": "28.0%",
+     "recall": "82.0%",
+     "f1": "41.7%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 123,
+     "fp": 248,
+     "fn": 1,
+     "precision": "33.2%",
+     "recall": "99.2%",
+     "f1": "49.7%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 12,
+     "fp": 2,
+     "fn": 30,
+     "precision": "85.7%",
+     "recall": "28.6%",
+     "f1": "42.9%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 12,
+     "fp": 2,
+     "fn": 19,
+     "precision": "85.7%",
+     "recall": "38.7%",
+     "f1": "53.3%"
+    }
+   }
+  },
+  "rulesOrJev": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 175,
+     "fp": 445,
+     "fn": 36,
+     "precision": "28.2%",
+     "recall": "82.9%",
+     "f1": "42.1%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 123,
+     "fp": 248,
+     "fn": 1,
+     "precision": "33.2%",
+     "recall": "99.2%",
+     "f1": "49.7%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 14,
+     "fp": 3,
+     "fn": 28,
+     "precision": "82.4%",
+     "recall": "33.3%",
+     "f1": "47.5%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 14,
+     "fp": 3,
+     "fn": 17,
+     "precision": "82.4%",
+     "recall": "45.2%",
+     "f1": "58.3%"
+    }
+   }
+  }
+ },
+ "first question, mathur:test (everything asked)": {
+  "set": "mathur:test",
+  "date": "2026-12-31",
+  "items": 1023,
+  "rules": {
+   "any": {
+    "pattern": "any",
+    "tp": 306,
+    "fp": 1,
+    "fn": 57,
+    "precision": "99.7%",
+    "recall": "84.3%",
+    "f1": "91.3%",
+    "accuracy": "94.0%",
+    "falseAlarms": "0.2%"
+   },
+   "rightType": "99.0%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 111,
+     "recall": "77.6%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 40,
+     "recall": "93.0%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 41,
+     "recall": "77.4%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 6,
+     "recall": "85.7%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 35,
+     "recall": "87.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 73,
+     "recall": "94.8%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 2,
+     "recall": "7.1%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 0,
+     "recall": "0.0%"
+    }
+   }
+  },
+  "jevModel": {
+   "model": "jev-1.14.0",
+   "medianMs": 138,
+   "tokens": 556396
+  },
+  "jev": {
+   "any": {
+    "pattern": "any",
+    "tp": 360,
+    "fp": 6,
+    "fn": 3,
+    "precision": "98.4%",
+    "recall": "99.2%",
+    "f1": "98.8%",
+    "accuracy": "99.1%",
+    "falseAlarms": "1.0%"
+   },
+   "rightType": "99.2%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 143,
+     "recall": "100.0%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 42,
+     "recall": "97.7%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 52,
+     "recall": "98.1%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 7,
+     "recall": "100.0%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 39,
+     "recall": "97.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 77,
+     "recall": "100.0%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 3,
+     "recall": "10.7%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 1,
+     "recall": "20.0%"
+    }
+   }
+  },
+  "rulesOrJev": {
+   "any": {
+    "pattern": "any",
+    "tp": 361,
+    "fp": 6,
+    "fn": 2,
+    "precision": "98.4%",
+    "recall": "99.4%",
+    "f1": "98.9%",
+    "accuracy": "99.2%",
+    "falseAlarms": "1.0%"
+   },
+   "rightType": "99.4%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 143,
+     "recall": "100.0%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 43,
+     "recall": "100.0%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 52,
+     "recall": "98.1%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 7,
+     "recall": "100.0%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 39,
+     "recall": "97.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 77,
+     "recall": "100.0%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 3,
+     "recall": "10.7%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 1,
+     "recall": "20.0%"
+    }
+   }
+  }
+ }
+}

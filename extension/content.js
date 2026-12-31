@@ -10,6 +10,8 @@
   let findings = [];
   let scans = 0;
   let lastError = null;
+  const MAX_ASKED = 150;       // texts per click
+  let jevAnswers = new Map();  // text without its numbers -> { pattern, p } or null. Kept for this page view only.
 
   function scan() {
     timer = 0;
@@ -18,6 +20,7 @@
     // A failing scan must not go unnoticed: the popup shows the error.
     try {
       findings = DPD.scan(state, DPD_UI.host());
+      if (jevAnswers.size) findings.push(...jevFindings(findings));
       DPD_UI.render(findings);
       lastError = null;
     } catch (e) {
@@ -25,6 +28,35 @@
       console.error("[dark-pattern-detector]", e);
     }
     scans++;
+  }
+
+  function jevFindings(found) {
+    const out = [];
+    for (const c of DPD.unclear(DPD_UI.host(), found, DPD_JEV.worthAsking)) {
+      const v = jevAnswers.get(c.label);
+      if (v) out.push({
+        key: "jev|" + c.label, pattern: v.pattern, el: c.el, confidence: "medium",
+        evidence: `The rules didn't catch "${c.t}". Jev, an AI model, reads it as this pattern (${Math.round(v.p * 100)}% sure). It can be wrong.`,
+      });
+    }
+    return out;
+  }
+
+  // Runs only when the user clicks the button in the popup.
+  async function checkWithJev() {
+    if (!enabled) return { error: "Warnings are off." };
+    const fresh = new Map();
+    for (const c of DPD.unclear(DPD_UI.host(), findings, DPD_JEV.worthAsking)) {
+      if (!jevAnswers.has(c.label) && !fresh.has(c.label)) fresh.set(c.label, c.t);
+    }
+    const asked = [...fresh].slice(0, MAX_ASKED);
+    if (asked.length) {
+      const res = await chrome.runtime.sendMessage({ type: "dpd:ask", texts: asked.map(([, t]) => t) });
+      if (!res || res.error) return { error: (res && res.error) || "The check didn't finish." };
+      asked.forEach(([l], i) => jevAnswers.set(l, res.verdicts[i]));
+    }
+    scan();
+    return { asked: asked.length, skipped: fresh.size - asked.length, found: findings.filter((f) => f.key.startsWith("jev|")).length };
   }
 
   // At most one scan per second; countdowns and live counters mutate the page constantly.
@@ -37,6 +69,7 @@
     if (enabled) return;
     enabled = true;
     state = DPD.newState();
+    jevAnswers = new Map();
     DPD_UI.mount();
     observer = new MutationObserver((records) => {
       const host = DPD_UI.host();
@@ -73,6 +106,10 @@
           enabled, scans, error: lastError,
           findings: findings.map(({ pattern, confidence, evidence }) => ({ pattern, confidence, evidence })),
         });
+      }
+      if (msg && msg.type === "dpd:jev") {
+        checkWithJev().then(reply, (e) => reply({ error: String(e.message || e) }));
+        return true; // the reply comes later
       }
     });
   } else {

@@ -399,9 +399,16 @@ const DPD = (() => {
     ];
   }
 
+  const TYPED = 'textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]'; // what the user writes stays out
+  // Short texts that pass the test and aren't part of anything flagged already: what the optional Jev check asks about.
+  function unclear(host, findings, test) {
+    const near = relatedTo(new Set(findings.map((f) => f.el)));
+    return smallest(candidates(host), test).filter((c) => !near(c.el) && !c.el.closest(TYPED)).map((c) => ({ el: c.el, t: shown(c.el), label: label(c.t) }));
+  }
+
   function newState() {
     return { timerFirst: new Map(), timerLive: new Set(), urgencyChecked: new Set(), urgencyVerdict: new Map(), stockChange: new Map(), viewerSeen: new Map(), firstChecked: new Map() };
   }
 
-  return { scan, newState };
+  return { scan, unclear, newState };
 })();

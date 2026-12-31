@@ -1,7 +1,7 @@
 // Accuracy of the text rules on labelled text from real websites (see fetch.mjs for the sets).
 // Runs the extension's own detect.js in Chrome, so it measures what the extension does.
 //
-// Usage: node eval/text/run.mjs [mathur:dev|mathur:test|wipi] [--detect path/to/detect.js] [--misses] [--save file]
+// Usage: node eval/text/run.mjs [mathur:dev|mathur:test|wipi|wipi:dev|wipi:test] [--detect path/to/detect.js] [--misses] [--save file]
 //        --jev also asks TypeSafe's Jev model about every text (TYPESAFE_API_KEY) and scores it alone and with the rules.
 
 import { createRequire } from "node:module";
@@ -24,8 +24,10 @@ const data = JSON.parse(readFileSync(join(here, "data", name + ".json"), "utf8")
 // Each page is a list of { text, label }. In mathur every text stands alone. Everything is shown as a button, because
 // neither set says reliably what was clickable (wipi's roles are guessed from screenshots) and confirmshaming
 // is only looked for on things you can click.
+// wipi:test leaves out the first 374 pages, which were used to cut Jev's false alarms.
+const JEV_DEV_PAGES = 374;
 const pages = name === "wipi"
-  ? data.map((p) => p.items)
+  ? data.slice(split === "test" ? JEV_DEV_PAGES : 0, split === "dev" ? JEV_DEV_PAGES : undefined).map((p) => p.items)
   : data.filter((x) => x.split === split).map((x) => [x]);
 
 // Runs in the page. A countdown only counts as one when it's seen ticking, which a dataset of still text
@@ -112,9 +114,9 @@ function score(items) {
 
 const report = { set, date: new Date().toISOString().slice(0, 10), items: all.length, rules: score(all) };
 if (args.includes("--jev")) {
-  const { answers, model, medianMs, tokens } = await ask([...new Set(all.map((x) => x.text))], join(here, "data", "jev.json"));
+  const { answers, ...stats } = await ask([...new Set(all.map((x) => x.text))], join(here, "data", "jev.json"));
   const jev = (x) => answers[x.text].filter((f) => TEXT.includes(f));
-  report.jevModel = { model, medianMs, tokens };
+  report.jevModel = stats;
   report.jev = score(all.map((x) => ({ ...x, flags: jev(x) })));
   report.rulesOrJev = score(all.map((x) => ({ ...x, flags: [...new Set([...x.flags, ...jev(x)])] })));
 }

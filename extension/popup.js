@@ -42,3 +42,25 @@ async function refresh() {
     }
   });
 }
+
+// ---------- second check with Jev ----------
+const key = document.getElementById("key");
+const check = document.getElementById("check");
+const jevStatus = document.getElementById("jevstatus");
+chrome.storage.local.get({ jevKey: "" }, (v) => { key.value = v.jevKey; });
+key.onchange = () => chrome.storage.local.set({ jevKey: key.value.trim() });
+
+check.onclick = async () => {
+  // Chrome only asks for the permission right after a click, so this comes first.
+  const allowed = await chrome.permissions.request({ origins: [DPD_JEV.ORIGIN + "*"] });
+  if (!allowed) { jevStatus.textContent = "Without that permission the check can't run."; return; }
+  await chrome.storage.local.set({ jevKey: key.value.trim() });
+  check.disabled = true;
+  jevStatus.textContent = "Checking…";
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const res = await chrome.tabs.sendMessage(tab.id, { type: "dpd:jev" }).catch(() => ({ error: "Not available on this page." }));
+  check.disabled = false;
+  jevStatus.textContent = res.error
+    || `Sent ${res.asked} text${res.asked === 1 ? "" : "s"}${res.skipped ? ` (${res.skipped} left, click again)` : ""}. ${res.found ? `${res.found} more found, marked "Likely".` : "Nothing more found."}`;
+  refresh();
+};
