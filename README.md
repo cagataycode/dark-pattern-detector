@@ -10,8 +10,8 @@ All detection runs locally with rules. Nothing leaves the browser. A few facts a
 
 | Pattern | How it's detected | Confirmed when |
 |---|---|---|
-| Fake urgency | A `mm:ss` or `2d 9h 32m` timer next to words like "ends", "sale", "offer" that is seen counting down (a clock time that never changes isn't flagged); fixed deadlines like "Nur bis 30.11." | A timer shows more time after a reload than it should |
-| Scarcity / popularity | "Only N left", "N people are viewing" (EN, DE) | The stock number changes between visits |
+| Fake urgency | A `mm:ss` or `2d 9h 32m` timer next to words like "ends", "sale", "offer" that is seen counting down (a clock time that never changes isn't flagged); deadlines like "Nur bis 30.11.", "Limited time only", "Hurry" | A timer shows more time after a reload than it should |
+| Scarcity / popularity | "Only N left", "low stock", "high demand", "N people are viewing", "7 sold in the last 48 hours", "Someone in Dublin just bought …" (EN, DE) | The stock number changes between visits |
 | Pre-ticked add-on | A checkbox for insurance, express, newsletter etc. or a "+€" price that was already ticked the first time this tab saw it, across page loads, so a box the shopper ticked in the cart isn't flagged on the next page | Always (rule is specific) |
 | Drip pricing | Fee lines next to a total | A fee line appears that the previous step's total didn't have |
 | Confirmshaming | A decline button in the first person ("No thanks, I prefer…"); account answers like "No, I already have an account" are ignored | Never, it's a wording judgement |
@@ -61,7 +61,7 @@ These are regression results, not accuracy. The fixes were made after seeing the
 
 ### Probes: honest pages and edge cases
 
-`eval/probes.mjs` loads 11 small hand-made pages. Four are honest and must not be flagged: a store's opening time next to the word "sale", "No, I already have an account" (EN and DE), and an add-on the shopper ticked in the cart before a new checkout page loads. The others check that the same fixes still catch the real patterns: a ticking and a restarting countdown, a pre-ticked box, an announced vs. an unexplained uniform discount, and confirmshaming.
+`eval/probes.mjs` loads 16 small hand-made pages. Seven are honest and must not be flagged: a store's opening time next to the word "sale", "No, I already have an account" (EN and DE), and an add-on the shopper ticked in the cart before a new checkout page loads, review counts, a customer review, and "14 days left to return". The others check that the same fixes still catch the real patterns: a ticking and a restarting countdown, a pre-ticked box, an announced vs. an unexplained uniform discount, and confirmshaming, and notices about other shoppers.
 
 ```bash
 PUPPETEER_CORE=/path/to/node_modules/puppeteer-core node eval/probes.mjs
@@ -70,6 +70,42 @@ PUPPETEER_CORE=/path/to/node_modules/puppeteer-core node eval/probes.mjs
 ### Speed
 
 Large product lists used to freeze the tab: on a page with 3,000 products, one scan took about 20 s and every scroll redraw about 19 s, because several checks compared every finding with every other one, and tags were measured between DOM writes. After the fix (24 Nov 2026), the same page scans in about 0.2 s and redraws in under 20 ms. Only tags near the visible part of the page are drawn.
+
+## Accuracy on text from real websites
+
+The test shop only has wording its author thought of. `eval/text/` runs the extension's own `detect.js` on labelled text from Hugging Face instead. First run: 31 Dec 2026, raw numbers in `eval/text/results/`.
+
+| Set | What it is |
+|---|---|
+| **Shop texts** | 720 different dark pattern texts from the crawl of about 11,000 shopping sites by Mathur et al. (2019), counted for the types the rules claim to catch from text, plus 1,156 ordinary shop texts from Yada et al. (2022). Split in half by wording; rules were tuned on one half only and the table shows the other. [SAN45/dark_patterns.csv](https://huggingface.co/datasets/SAN45/dark_patterns.csv), [RachitD15673/dark_patterns](https://huggingface.co/datasets/RachitD15673/dark_patterns) |
+| **Whole pages** | 1,161 web pages with every element labelled by hand (Nayak et al., CCS 2025). Not used for tuning. [WIPI/deceptive_patterns_manual_annotations](https://huggingface.co/datasets/WIPI/deceptive_patterns_manual_annotations) |
+
+| | Old rules | New rules |
+|---|---|---|
+| Shop texts: dark patterns found (recall) | 30.9% | **84.3%** |
+| Shop texts: flags that were right (precision) | 99.1% | **99.7%** |
+| Shop texts: overall accuracy | 73.9% | **94.0%** |
+| Pages with urgency or scarcity that got such a flag | 25.8% | **65.3%** |
+| Pages flagged for it that are labelled so | 91.4% | **85.3%** |
+
+Recall by type on the shop texts, old and new: low stock 31% and 95%, confirmshaming 91% and 93%, limited-time claims 3% and 88%, high demand 43% and 86%, other shoppers' activity 16% and 78%, countdowns 42% and 77%.
+
+How to read this:
+- **"New rules" is the first look** at both sets, before anything was changed because of them. The pages then showed one real bug, "18,069 Customer Reviews" read as people *viewing*. Fixing it brings the last row to 87.1%. That number is no longer a blind one.
+- **Many of the pages' remaining "false alarms" are gaps in the labels.** Of 16 flagged elements that aren't labelled as urgency or scarcity, nearly all say things like "Flash sale" or "Limited time only".
+- **Some of the pages' misses can't be found in a single text**: the labels include fragments such as "DAYS" and "Shop Now".
+- **Countdowns are simulated.** The rule needs to see a timer tick, and a dataset is still text. Texts labelled as urgency are shown one second earlier first.
+- **English only.** No labelled German set turned up, so the German rules added alongside are untested beyond the test shop.
+- **Not measured:** pre-ticked boxes, drip pricing and "was" prices, which need the page and not only its text.
+
+```bash
+export PUPPETEER_CORE=/path/to/node_modules/puppeteer-core HYPARQUET=/path/to/node_modules/hyparquet/src/node.js
+node eval/text/fetch.mjs                  # downloads the sets to eval/text/data/ (not committed)
+node eval/text/run.mjs mathur:test        # or mathur:dev, wipi; --misses lists what went wrong
+TYPESAFE_API_KEY=… node eval/text/run.mjs mathur:test --jev
+```
+
+`--jev` also asks [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/), TypeSafe's decision model, about every text and scores it alone and combined with the rules. **It has not been run yet.** It is only part of the evaluation: the extension itself still sends nothing anywhere.
 
 ## Field check
 

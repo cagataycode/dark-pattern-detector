@@ -1,0 +1,154 @@
+{
+ "mathur:test": {
+  "set": "mathur:test",
+  "date": "2026-12-31",
+  "items": 1023,
+  "rules": {
+   "any": {
+    "pattern": "any",
+    "tp": 112,
+    "fp": 1,
+    "fn": 251,
+    "precision": "99.1%",
+    "recall": "30.9%",
+    "f1": "47.1%",
+    "accuracy": "73.9%",
+    "falseAlarms": "0.2%"
+   },
+   "rightType": "100.0%",
+   "byType": {
+    "Activity Notification": {
+     "claimed": true,
+     "n": 143,
+     "flagged": 23,
+     "recall": "16.1%"
+    },
+    "Confirmshaming": {
+     "claimed": true,
+     "n": 43,
+     "flagged": 39,
+     "recall": "90.7%"
+    },
+    "Countdown Timer": {
+     "claimed": true,
+     "n": 53,
+     "flagged": 22,
+     "recall": "41.5%"
+    },
+    "Forced Enrollment": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hard to Cancel": {
+     "claimed": false,
+     "n": 14,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Costs": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Hidden Subscription": {
+     "claimed": false,
+     "n": 2,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "High-demand Message": {
+     "claimed": true,
+     "n": 7,
+     "flagged": 3,
+     "recall": "42.9%"
+    },
+    "Limited-time Message": {
+     "claimed": true,
+     "n": 40,
+     "flagged": 1,
+     "recall": "2.5%"
+    },
+    "Low-stock Message": {
+     "claimed": true,
+     "n": 77,
+     "flagged": 24,
+     "recall": "31.2%"
+    },
+    "Pressured Selling": {
+     "claimed": false,
+     "n": 28,
+     "flagged": 1,
+     "recall": "3.6%"
+    },
+    "Sneak into Basket": {
+     "claimed": false,
+     "n": 1,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Trick Questions": {
+     "claimed": false,
+     "n": 4,
+     "flagged": 0,
+     "recall": "0.0%"
+    },
+    "Visual Interference": {
+     "claimed": false,
+     "n": 5,
+     "flagged": 0,
+     "recall": "0.0%"
+    }
+   }
+  }
+ },
+ "wipi": {
+  "set": "wipi",
+  "date": "2026-12-31",
+  "items": 24396,
+  "rules": {
+   "pressure": {
+    "element": {
+     "pattern": "pressure",
+     "tp": 32,
+     "fp": 3,
+     "fn": 179,
+     "precision": "91.4%",
+     "recall": "15.2%",
+     "f1": "26.0%"
+    },
+    "page": {
+     "pattern": "pressure",
+     "tp": 32,
+     "fp": 3,
+     "fn": 92,
+     "precision": "91.4%",
+     "recall": "25.8%",
+     "f1": "40.3%"
+    }
+   },
+   "confirmshaming": {
+    "element": {
+     "pattern": "confirmshaming",
+     "tp": 12,
+     "fp": 1,
+     "fn": 30,
+     "precision": "92.3%",
+     "recall": "28.6%",
+     "f1": "43.6%"
+    },
+    "page": {
+     "pattern": "confirmshaming",
+     "tp": 12,
+     "fp": 1,
+     "fn": 19,
+     "precision": "92.3%",
+     "recall": "38.7%",
+     "f1": "54.5%"
+    }
+   }
+  }
+ }
+}

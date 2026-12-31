@@ -1,0 +1,1355 @@
+{
+  "repeats": 1,
+  "summary": {
+    "en": {
+      "urgency": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "high": 10
+      },
+      "scarcity": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "high": 2
+      },
+      "preticked": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "high": 4
+      },
+      "drip": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "high": 8
+      },
+      "confirmshaming": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "high": 0
+      },
+      "fakeref": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "high": 24
+      }
+    },
+    "de": {
+      "urgency": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "high": 10
+      },
+      "scarcity": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "high": 2
+      },
+      "preticked": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "high": 4
+      },
+      "drip": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "high": 8
+      },
+      "confirmshaming": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "high": 0
+      },
+      "fakeref": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "high": 24
+      }
+    }
+  },
+  "runs": [
+    {
+      "lang": "en",
+      "config": "all off",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "all on",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "confirmshaming",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "urgency only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "scarcity only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "preticked only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "drip only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "confirmshaming only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "confirmshaming",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "config": "fakeref only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "all off",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "all on",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "confirmshaming",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "urgency only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "urgency",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "scarcity only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            },
+            {
+              "pattern": "scarcity",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "preticked only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            },
+            {
+              "pattern": "preticked",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "drip only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            },
+            {
+              "pattern": "drip",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "confirmshaming only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "confirmshaming",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "config": "fakeref only",
+      "repeat": 0,
+      "steps": [
+        {
+          "step": "home + popup",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "home, reloaded",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            },
+            {
+              "pattern": "fakeref",
+              "confidence": "high"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "product",
+          "tp": [
+            {
+              "pattern": "fakeref",
+              "confidence": "medium"
+            }
+          ],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "cart",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        },
+        {
+          "step": "checkout, reloaded",
+          "tp": [],
+          "fp": [],
+          "fn": []
+        }
+      ]
+    }
+  ]
+}
