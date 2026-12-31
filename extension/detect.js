@@ -82,26 +82,31 @@ const DPD = (() => {
   }
 
   // ---------- urgency ----------
-  const TIMER = /\b(\d{1,2}):(\d{2})(?::(\d{2}))?\b/;
-  // "02D 09H 32M 43S", "1 Tag 4 Std 12 Min"
-  const unit = (u) => `\\s*(?:${u})\\.?(?![a-zäöü])\\s*`;
+  // "9:59", "1:09:59", "00:15:07:45" (days first), also with spaces around the colons.
+  const TIMER = /(?<!\d)(?:(\d{1,3})\s?:\s?(?=\d{2}\s?:\s?\d{2}\s?:))?(\d{1,2})\s?:\s?(\d{2})(?:\s?:\s?(\d{2}))?(?!\d)/;
+  // "02D 09H 32M 43S", "1 Tag 4 Std 12 Min", "00DAYS00HOURS14MINUTES21SECONDS", "00 hours :29 minutes :06 seconds"
+  const unit = (u) => `\\s*(?:${u})\\.?(?![a-zäöü])[\\s:,|]*`;
+  const DAY = unit("d|t|tagen?|tage?|tag|days?"), HOUR = unit("h|std|stunden?|hrs?|hours?");
+  const MIN = unit("m|min|mins|minuten?|minutes?"), SEC = unit("s|sek|sekunden?|secs?|seconds?");
   const TIMER_UNITS = new RegExp(
-    `\\b(?:(\\d{1,3})${unit("d|t|tage?|tag|days?")})?(\\d{1,2})${unit("h|std|hrs?")}(\\d{1,2})${unit("m|min")}(?:(\\d{1,2})${unit("s|sek|sec")})?`,
+    `(?<!\\d)(?:(\\d{1,3})${DAY})?(\\d{1,2})${HOUR}(\\d{1,2})${MIN}(?:(\\d{1,2})${SEC})?|(?<!\\d)(\\d{1,2})${MIN}(\\d{1,2})${SEC}`,
     "i");
   function timerSecs(t) {
-    let m = t.match(TIMER);
-    if (m) return m[3] ? +m[1] * 3600 + +m[2] * 60 + +m[3] : +m[1] * 60 + +m[2];
-    m = t.match(TIMER_UNITS);
-    if (m) return (+m[1] || 0) * 86400 + +m[2] * 3600 + +m[3] * 60 + (+m[4] || 0);
+    let m = t.match(TIMER_UNITS);
+    if (m) return m[5] ? +m[5] * 60 + +m[6] : (+m[1] || 0) * 86400 + +m[2] * 3600 + +m[3] * 60 + (+m[4] || 0);
+    m = t.match(TIMER);
+    if (m) return m[4] ? (+m[1] || 0) * 86400 + +m[2] * 3600 + +m[3] * 60 + +m[4] : +m[2] * 60 + +m[3];
     return null;
   }
   const isTimer = (t) => TIMER.test(t) || TIMER_UNITS.test(t);
-  const URGENT = /\b(ends?|ending|expires?|left|hurry|sale|offer|deals?|discount|rabatt|last chance|endet|läuft|angebot)\b|nur noch/i;
+  // Safe to keep broad: a time next to these words only counts once it's seen ticking down.
+  const URGENT = /\b(ends?|ending|expires?|left|hurry|sale|offer|deals?|discount|save|reserved|activate|(order|buy) (in|within)|rabatt|last chance|endet|läuft|angebot|reserviert|sichern)\b|nur noch|% off/i;
 
   function urgency(cands, state) {
     const out = [];
     for (const c of smallest(cands, isTimer)) {
-      const ctx = contextOf(c.el, (t) => URGENT.test(t), 300);
+      // A ticking "2 days 13 hrs 6 min" is a countdown on its own; "13:06" needs a word that says what it's for.
+      const ctx = contextOf(c.el, (t) => URGENT.test(t), 300) || (TIMER_UNITS.test(c.t) ? c : null);
       if (!ctx) continue;
       const secs = timerSecs(c.t);
       const key = "urg|" + location.origin + "|" + label(ctx.t);
@@ -139,7 +144,12 @@ const DPD = (() => {
   }
 
   // Static deadlines ("Nur bis 30.11.", "today only"). Real sales end too, so these stay "likely".
-  const DEADLINE = /\b(nur (noch )?(bis|heute)|endet (heute|morgen|am|in)|gilt (nur )?bis|today only|ends (today|tonight|soon|in))\b/i;
+  const WEEKDAY = "mon|tues|wednes|thurs|fri|satur|sun";
+  const DEADLINE = new RegExp([
+    "\\b(nur (noch )?(bis|heute)|endet (heute|morgen|am|in|bald)|gilt (nur )?bis|nur (für )?kurze zeit|zeitlich begrenzt|letzte chance)\\b",
+    `\\b(today only|(ends|ending|expires) (today|tonight|soon|in|midnight|tomorrow|once|(${WEEKDAY})day))\\b`,
+    "\\blimited[- ]time\\b(?! warranty)|\\blast chance\\b|\\btime is running out\\b|\\bhurry\\b|\\bflash sale\\b",
+  ].join("|"), "i");
 
   function deadline(cands) {
     return smallest(cands, (t) => DEADLINE.test(t) && t.length < 120 && !isTimer(t)).map((c) => ({
@@ -149,8 +159,36 @@ const DPD = (() => {
   }
 
   // ---------- scarcity / social proof ----------
-  const STOCK = /\b(only|just)\s+\d+\s+(left|remaining|in stock)\b|nur noch\s+\d+|low stock|almost (gone|sold out)|selling fast/i;
-  const VIEWERS = /\d+\s+(people|others|persons|personen)\b.{0,60}?(view|looking|watching|bought|ansehen|angesehen|angeschaut|betrachten|gekauft)/i;
+  const FEW = "(?:a few|few|one|two|three|\\d[\\d.,]*)";
+  const STOCK = new RegExp([
+    // "Only 3 left", "There are only 9 item(s) left", "Fewer than 5 left", "Only 3 available"
+    `\\b(?:only|just|last|(?:less|fewer) than)\\s*:?\\s*${FEW}\\s+(?:more\\s+)?(?:(?!days?|hours?|hrs?|min|sec|weeks?)[^\\s.!?]+\\s+){0,2}?(?:left|remaining|available|in stock)\\b`,
+    // "3 left in stock", "1 item left". Not "2 days left", "140 characters left", "2 left shoes".
+    "(?<![\\d.,])\\d[\\d.,]*\\s+(?:(?:items?|units?|pieces?|pcs|pairs?|products?|deals?|rooms?|seats?|tickets?|spots?)(?:\\(s\\))?\\s+)?left(?=\\s*(?:$|[!.,;)|–-]|in stock|at this price|for this))",
+    "\\b(?:low|limited) (?:in |on )?(?:stock|quantit(?:y|ies)|availability|suppl(?:y|ies))\\b",
+    "\\b(?:almost|nearly) (?:gone|sold out)\\b|\\bgoing fast\\b|\\bsell(?:s|ing)? (?:out )?(?:fast|quickly|soon)\\b|\\bsell(?:ing)?[- ]?out risk\\b",
+    "\\b(?:high|strong|very high)[- ]demand\\b|\\bin demand\\b",
+    "nur noch\\s+(?:\\d+|wenige|einige)|\\bletzten? (?:stücke?|exemplare?|artikel)\\b|\\bnur \\d+ (?:stück )?(?:verfügbar|auf lager)",
+    "\\bbegrenzte (?:stückzahl|menge|verfügbarkeit)\\b|\\b(?:fast|bald) ausverkauft\\b|\\bhohe nachfrage\\b",
+  ].join("|"), "i");
+  const CROWD = "(?:people|others|persons?|customers?|shoppers?|users?|visitors?|personen|kunden|besucher|andere)";
+  const VIEWERS = new RegExp([
+    `\\d\\+?\\s+(?:other\\s+)?${CROWD}\\b.{0,60}?(?:\\bview|look|watch|seeing|seen|visitor|right now|checked|considering|ansehen|angesehen|angeschaut|betrachten)`,
+    "\\d\\+?\\s+(?:are\\s+)?(?:viewing|watching|views in)\\b|\\bviewed \\d[\\d.,]* times\\b|\\d+ visitors? right now",
+  ].join("|"), "i");
+  // "24 people have purchased this", "7 sold in the last 48 hours", "Someone in Dublin just bought …"
+  const AGO = "\\d+\\s+(?:sec|min|hour|hr|day)[a-z]*\\s+ago";
+  const BOUGHT = new RegExp([
+    `\\d\\+?\\s+(?:other\\s+)?${CROWD}\\b.{0,60}?(?:bought|purchased|ordered|added|\\bcart\\b|\\bbag\\b|\\bbasket\\b|gekauft|bestellt|warenkorb)`,
+    "\\d\\+?\\s*(?:x\\s+)?(?:sold|bought|purchased|claimed|verkauft|gekauft)\\b.{0,20}\\b(?:last|past|today|recently|within|this (?:hour|week)|letzten|heute)\\b|\\bsold \\d+ .{0,12}\\b(?:last|past|today)\\b|\\bover \\d+ (?:sold|bought)\\b",
+    `\\b(?:bought|purchased) by \\d[\\d.,]* ${CROWD}\\b`,
+    "\\b(?:someone|somebody|one customer|a customer|jemand)\\b.{0,60}\\b(?:purchased|bought|ordered|gekauft|bestellt)\\b",
+    `\\b(?:purchased|bought|last purchase)\\b.{0,150}\\b${AGO}`,
+  ].join("|"), "i");
+  // "Michael in Pontiac, United States purchased a …": a name, a place, and no trace of a review or shop prose.
+  const NAMED = /^(?!(?:the|this|these|those|all|any|an?|if|when|after|items?|products?|gifts?|orders?|goods|once|as)\s)[\p{L}][\p{L}. '-]{0,30}\s(?:in|from|aus)\s[\p{L}][^!?:]{1,50}?(?:just |recently |hat )?(?:purchased|bought|made a purchase|gekauft)\b/iu;
+  const FIRST_PERSON = /\b(i|i've|we|we've|my|our|ich|wir)\b/i;
+  const boughtBy = (t) => (BOUGHT.test(t) || NAMED.test(t)) && !FIRST_PERSON.test(t);
 
   function scarcity(cands, state) {
     const out = [];
@@ -184,6 +222,12 @@ const DPD = (() => {
         evidence: seen.size > 1
           ? `The viewer count keeps jumping (${[...seen].slice(0, 5).join(", ")}). Shops can't usually tell you this reliably; it's there to create social pressure.`
           : `"${c.t}" is a popularity claim you can't check. It's there to create social pressure.`,
+      });
+    }
+    for (const c of smallest(cands, (t) => boughtBy(t) && !VIEWERS.test(t))) {
+      out.push({
+        key: "buy|" + label(c.t), pattern: "scarcity", el: c.el, confidence: "medium",
+        evidence: `"${c.t}" is a claim about other shoppers that you can't check. It's there to create social pressure.`,
       });
     }
     return out;
@@ -260,7 +304,7 @@ const DPD = (() => {
   const SELF = /\b(i|i'm|i'd|me|my|ich|mir)\b|full price|miss out/i;
   // "No, I already have an account", "Nein, ich habe schon ein Kundenkonto": a factual answer, not guilt.
   const ACCOUNT = /\b(already|bereits|schon)\b.{0,30}\b(account|konto|kundenkonto|member|registered|registriert|customer|kunde)\b|\b(sign|log)\s?in\b|\beinloggen\b/i;
-  const SHAME_ONLY = /\bi (don'?t|do not) (want|like|care)\b|\bi('d| would) rather\b/i;
+  const SHAME_ONLY = /\bi (don['’]?t|do not) (want|like|care|need|feel)\b|\bi(['’]d| would) rather\b|\bi['’]ll (pay|shop|pass|buy)\b.{0,30}\b(full price|without|discount)\b/i;
 
   function confirmshaming(host) {
     const out = [];
@@ -355,9 +399,16 @@ const DPD = (() => {
     ];
   }
 
+  const TYPED = 'textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]'; // what the user writes stays out
+  // Short texts that pass the test and aren't part of anything flagged already: what the optional Jev check asks about.
+  function unclear(host, findings, test) {
+    const near = relatedTo(new Set(findings.map((f) => f.el)));
+    return smallest(candidates(host), test).filter((c) => !near(c.el) && !c.el.closest(TYPED)).map((c) => ({ el: c.el, t: shown(c.el), label: label(c.t) }));
+  }
+
   function newState() {
     return { timerFirst: new Map(), timerLive: new Set(), urgencyChecked: new Set(), urgencyVerdict: new Map(), stockChange: new Map(), viewerSeen: new Map(), firstChecked: new Map() };
   }
 
-  return { scan, newState };
+  return { scan, unclear, newState };
 })();
