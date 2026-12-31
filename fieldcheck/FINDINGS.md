@@ -1,5 +1,7 @@
 # Field check, 23 Nov 2026
 
+> This run used the rules from November. The text rules were widened on 31 Dec 2026 ([results](../README.md#results)), and the shops haven't been checked again since.
+
 The detector ran on 10 German shop homepages (`sites.json`) in headless Chrome. (The first run also included 10 Turkish shops; Turkish has since been dropped from the project, and those results are left out here.) On each site that loaded, it also ran on the first sale or deals page the homepage linked to. Every page was checked twice, with a reload in between, so the "did it change between visits" rules could fire.
 
 The runner doesn't click anything. Cookie banners stay as they are, so no consent is given, and sites that block automated browsers are recorded as blocked, not worked around. Raw results and screenshots are in `runs/` and stay local.
