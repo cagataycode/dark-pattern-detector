@@ -13,7 +13,7 @@ Measured on labelled text from real websites that the rules weren't tuned on (31
 | Web pages: urgency or scarcity caught | 27% | 63% | **83%** |
 | Web pages: flags matching the labels | 90% | **86%** | 71% |
 
-- **Data:** 1,023 [shop](https://huggingface.co/datasets/SAN45/dark_patterns.csv) [texts](https://huggingface.co/datasets/RachitD15673/dark_patterns) and 787 [hand-labelled web pages](https://huggingface.co/datasets/WIPI/deceptive_patterns_manual_annotations) from Hugging Face.
+- **Data:** 965 [shop](https://huggingface.co/datasets/SAN45/dark_patterns.csv) [texts](https://huggingface.co/datasets/RachitD15673/dark_patterns) and 787 [hand-labelled web pages](https://huggingface.co/datasets/WIPI/deceptive_patterns_manual_annotations) from Hugging Face.
 - **Trade-off:** Jev finds more, but raises more false alarms on whole pages. So it only runs on a click, and its flags are always "Likely".
 - **Limits:** the numbers cover urgency, scarcity and confirmshaming in English. Some results from the pages were seen before Jev was adjusted, and Jev may know these public datasets from training.
 - **Test shop:** 100% precision and recall in English and German. That's a regression check, not accuracy, because the shop and the detector have the same author.
